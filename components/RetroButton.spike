@@ -1,0 +1,21 @@
+<template lang="haml">
+%button(type="button" :class="classes" :disabled="disabled" :aria-label="accessible_label" @click="click")
+  %span {{ label }}
+  %slot
+</template>
+<script lang="cpp" model="retroui::Button">
+#include <retroui/models.hpp>
+</script>
+<style scoped>
+.retro-button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; font: inherit; font-weight: 500; border: 2px solid hsl(var(--border)); border-radius: .25rem; box-shadow: var(--shadow-md); cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.retro-button:not(:disabled):hover { transform: translateY(1px); box-shadow: var(--shadow); }
+.retro-button:not(:disabled):active { transform: translate(1px, 2px); box-shadow: none; }
+.retro-button:disabled { opacity: .6; cursor: not-allowed; }
+.retro-button.retro-sm { height: 2rem; padding: 0 .75rem; font-size: .875rem; }
+.retro-button.retro-md { height: 2.5rem; padding: .5rem 1rem; }
+.retro-button.retro-lg { height: 3rem; padding: 0 1.5rem; font-size: 1.125rem; }
+.retro-button.retro-icon { width: 2.5rem; height: 2.5rem; padding: 0; }
+.retro-button.retro-link, .retro-button.retro-ghost { border: 0; box-shadow: none; background: transparent; }
+.retro-button.retro-link:hover { text-decoration: underline; }
+.retro-button.retro-ghost:hover { background: hsl(var(--accent)); }
+</style>

@@ -1,0 +1,17 @@
+<template lang="haml">
+%article.retro-card
+  %header.retro-card-header
+    %slot(name="header")
+  %section.retro-card-content
+    %slot
+  %footer.retro-card-footer
+    %slot(name="footer")
+</template>
+<script lang="cpp" model="retroui::Card">
+#include <retroui/models.hpp>
+</script>
+<style scoped>
+.retro-card { background: hsl(var(--card)); color: hsl(var(--card-foreground)); border: 2px solid hsl(var(--border)); border-radius: .25rem; box-shadow: var(--shadow-lg); }
+.retro-card-header, .retro-card-content, .retro-card-footer { padding: 1rem; }
+.retro-card-header:empty, .retro-card-content:empty, .retro-card-footer:empty { display: none; }
+</style>

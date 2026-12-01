@@ -1,0 +1,9 @@
+<template lang="haml">
+%span(:class="classes") {{ label }}
+</template>
+<script lang="cpp" model="retroui::Badge">
+#include <retroui/models.hpp>
+</script>
+<style scoped>
+.retro-badge { display: inline-flex; align-items: center; border: 2px solid hsl(var(--border)); border-radius: .25rem; padding: .125rem .625rem; font-size: .75rem; font-weight: 500; box-shadow: var(--shadow-sm); }
+</style>
